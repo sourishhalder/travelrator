@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelrator — Install Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c8a45a;
+    --dark: #1a1510;
+    --cream: #f5e6c8;
+    --cream-dim: rgba(245,230,200,0.7);
+    --cream-faint: rgba(245,230,200,0.08);
+    --border: rgba(245,230,200,0.12);
+    --green: #7bc8a4;
+  }
+
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cream);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 15% 15%, rgba(200,164,90,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 85%, rgba(120,80,40,0.08) 0%, transparent 55%);
+  }
+
+  /* HEADER */
+  .header {
+    padding: 56px 40px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 2px;
+    background: var(--gold);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .tagline {
+    font-size: 12px;
+    color: rgba(245,230,200,0.35);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 32px;
+  }
+  .section + .section {
+    border-top: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--cream-dim);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 560px;
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 20px; }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--cream-faint);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .step:hover { border-color: rgba(200,164,90,0.3); }
+
+  .step-number {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: rgba(245,230,200,0.55);
+    line-height: 1.6;
+  }
+
+  /* PATH INDICATOR */
+  .path {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .path-item {
+    background: rgba(200,164,90,0.1);
+    border: 1px solid rgba(200,164,90,0.2);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+  .path-arrow {
+    color: rgba(245,230,200,0.25);
+    font-size: 12px;
+  }
+
+  /* UI SHOWCASE */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) {
+    .showcase-grid { grid-template-columns: 1fr; }
+  }
+
+  .showcase-card {
+    background: var(--cream-faint);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .showcase-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200,164,90,0.25);
+  }
+  .showcase-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .card-screen {
+    background: #0f0d0a;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .chat-bubble {
+    background: rgba(245,230,200,0.06);
+    border: 1px solid rgba(245,230,200,0.08);
+    border-radius: 12px 12px 12px 2px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    max-width: 90%;
+  }
+  .chat-bubble.user {
+    background: rgba(200,164,90,0.08);
+    border-color: rgba(200,164,90,0.15);
+    border-radius: 12px 12px 2px 12px;
+    margin-left: auto;
+    color: rgba(200,164,90,0.9);
+  }
+  .chat-bubble strong {
+    color: var(--cream);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .map-mock {
+    background: #1a1510;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+  }
+  .map-pin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(245,230,200,0.6);
+  }
+  .pin-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pin-line {
+    width: 1px; height: 12px;
+    background: rgba(245,230,200,0.15);
+    margin-left: 3.5px;
+  }
+
+  .polaroid-mini {
+    background: #faf6ef;
+    border-radius: 3px;
+    padding: 8px 8px 16px;
+    width: 80px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .polaroid-mini .photo {
+    width: 100%;
+    height: 64px;
+    background: linear-gradient(135deg, #2a4a3a, #1a3a2a);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .polaroid-mini .caption {
+    font-size: 8px;
+    color: #1a1510;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .polaroid-mini .monday {
+    background: #1a1510;
+    margin: 4px -8px -16px;
+    padding: 4px 8px;
+    font-size: 7px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    font-family: 'Caveat', cursive;
+    font-size: 8px;
+  }
+
+  .polaroid-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 8px 0;
+  }
+  .polaroid-row .polaroid-mini:nth-child(1) { transform: rotate(-2deg); }
+  .polaroid-row .polaroid-mini:nth-child(2) { transform: rotate(1deg) translateY(-4px); }
+  .polaroid-row .polaroid-mini:nth-child(3) { transform: rotate(-1deg); }
+
+  .card-label {
+    padding: 14px 18px;
+  }
+  .card-label-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+  .card-label-desc {
+    font-size: 11px;
+    color: rgba(245,230,200,0.4);
+    line-height: 1.5;
+  }
+
+  /* HOOK LABEL */
+  .monday-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(200,164,90,0.1);
+    border: 1px solid rgba(200,164,90,0.25);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  /* TRIGGER PHRASES */
+  .triggers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .trigger {
+    background: rgba(123,200,164,0.08);
+    border: 1px solid rgba(123,200,164,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--green);
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 32px 56px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .footer-tag {
+    font-size: 11px;
+    color: rgba(245,230,200,0.25);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: var(--cream-faint);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .github-link:hover { border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Travelrator</div>
+  <div class="tagline">Memories Matter, Miles Don't</div>
+</div>
+
+<!-- HOW TO INSTALL -->
+<div class="section">
+  <div class="section-label">Get Started</div>
+  <div class="section-title">Install in 3 steps</div>
+  <div class="section-desc">Travelrator is a free skill for Claude.ai. No account needed beyond Claude.ai. No code. No setup. Just a two-minute install and a conversation.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="step-title">Enable Code Execution</div>
+        <div class="step-desc">Before uploading any skill, Code Execution must be active in your Claude settings.</div>
+        <div class="path">
+          <span class="path-item">Claude.ai</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">Settings</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">Capabilities</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">Code Execution & File Creation ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="step-title">Upload the skill file</div>
+        <div class="step-desc">Download <strong style="color:var(--cream)">travel-curator.skill</strong> from GitHub. Then upload via the Skills settings.</div>
+        <div class="path">
+          <span class="path-item">Settings</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">Customize</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">Skills</span>
+          <span class="path-arrow">→</span>
+          <span class="path-item">+ Upload</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="step-title">Just start talking</div>
+        <div class="step-desc">No command needed. Travelrator activates automatically when you mention travel, a city, or free time. Try any of these:</div>
+        <div class="triggers">
+          <span class="trigger">"I'm heading to Singapore"</span>
+          <span class="trigger">"Free evening in London"</span>
+          <span class="trigger">"At Changi Airport — 3 hours"</span>
+          <span class="trigger">"Surprise me in Hong Kong"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="section">
+  <div class="section-label">The Experience</div>
+  <div class="section-title">What Travelrator gives you</div>
+  <div class="section-desc">Five questions. Two minutes. One recommendation that fits exactly who you are that evening.</div>
+
+  <div class="showcase-grid">
+
+    <!-- Welcome + Q0 -->
+    <div class="showcase-card">
+      <div class="card-screen">
+        <div class="chat-bubble">
+          <strong>Travelrator</strong>
+          Welcome to Travelrator. I don't plan itineraries. I curate moments. Give me a city and a few hours — and I'll find you something worth talking about on Monday.
+        </div>
+        <div class="chat-bubble">
+          <strong>Travelrator</strong>
+          Quick one before we start — are you at the airport, the hotel, or already somewhere interesting?
+        </div>
+      </div>
+      <div class="card-label">
+        <div class="card-label-title">The Welcome + Q0</div>
+        <div class="card-label-desc">Conversational from the first message. Knows where you are before asking where to go.</div>
+      </div>
+    </div>
+
+    <!-- QG Social Signal -->
+    <div class="showcase-card">
+      <div class="card-screen">
+        <div class="chat-bubble">
+          <strong>Travelrator</strong>
+          Perfect — Singapore, and you're already in the hotel. How are you heading out tonight?
+          <br><br>
+          · Going solo<br>
+          · Heading out with the bros<br>
+          · Ganging up with the girlfriends<br>
+          · Going out with someone special
+        </div>
+      </div>
+      <div class="card-label">
+        <div class="card-label-title">QG — The Social Signal</div>
+        <div class="card-label-desc">Four options. Detects voice, persona and companion context naturally.</div>
+      </div>
+    </div>
+
+    <!-- Map Output -->
+    <div class="showcase-card">
+      <div class="card-screen">
+        <div style="font-size:10px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">📍 Your Singapore Evening · 3 Stops</div>
+        <div class="map-mock">
+          <div class="map-pin">
+            <div class="pin-dot" style="background:#c8a45a;"></div>
+            <span>% Arabica · Haji Lane · 6:30 PM</span>
+          </div>
+          <div class="pin-line"></div>
+          <div class="map-pin">
+            <div class="pin-dot" style="background:#7bc8a4;"></div>
+            <span>Lau Pa Sat · Boon Tat St · 7:30 PM</span>
+          </div>
+          <div class="pin-line"></div>
+          <div class="map-pin">
+            <div class="pin-dot" style="background:#6a9acb;"></div>
+            <span>Native Bar · Amoy St · 9:00 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <div class="card-label-title">The Map — always first</div>
+        <div class="card-label-desc">Pins, route and walking directions. Native to Claude. Zero load time.</div>
+      </div>
+    </div>
+
+    <!-- Monday Bragging Right -->
+    <div class="showcase-card">
+      <div class="card-screen">
+        <div class="chat-bubble">
+          <strong>🍸 Native Bar · 9:00 PM</strong>
+          Asia's 50 Best. 30 seats. Every cocktail foraged from Southeast Asia — including actual weaver ants.
+          <br><br>
+          🎯 Order: The Antz — ant distillate, lemongrass gin, coconut yoghurt.
+          <br>
+          🌱 Every cocktail here is plant-based by design.
+        </div>
+        <div class="monday-badge">🏆 Monday Bragging Right</div>
+      </div>
+      <div class="card-label">
+        <div class="card-label-title">The Recommendation</div>
+        <div class="card-label-desc">Venue + what to order + plant-based option + the Monday Bragging Right. Every time.</div>
+      </div>
+    </div>
+
+    <!-- Polaroid Cards -->
+    <div class="showcase-card full-width">
+      <div class="card-screen" style="min-height:140px;">
+        <div style="font-size:10px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px; text-align:center;">Polaroid Cards — tap to flip for order guide</div>
+        <div class="polaroid-row">
+          <div class="polaroid-mini">
+            <div class="photo">☕</div>
+            <div class="caption">% Arabica</div>
+            <div class="monday">🏆 "Best coffee of my life in a painted lane..."</div>
+          </div>
+          <div class="polaroid-mini">
+            <div class="photo">🍢</div>
+            <div class="caption">Lau Pa Sat</div>
+            <div class="monday">🏆 "Satay between skyscrapers at 10pm..."</div>
+          </div>
+          <div class="polaroid-mini">
+            <div class="photo">🍸</div>
+            <div class="caption">Native Bar</div>
+            <div class="monday">🏆 "A cocktail with actual ants..."</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-label">
+        <div class="card-label-title">Polaroid Cards — Female Brian &amp; Donna mode</div>
+        <div class="card-label-desc">Auto-triggered for Female Brian. Tap to flip — order guide and plant-based option on the back. Real venue photos from Google Places.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCREENSHOT GUIDE -->
+<div class="section">
+  <div class="section-label">For the LinkedIn Post</div>
+  <div class="section-title">Screenshots to capture</div>
+  <div class="section-desc">These are the six shots that make the LinkedIn post credible. Take them from your own Claude.ai interface after running a test session.</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 1 — The Settings Path</div>
+        <div class="step-desc">Claude.ai Settings → Customize → Skills. Show the skill installed and toggled on. Caption: "Install takes 2 minutes."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 2 — The Welcome Card</div>
+        <div class="step-desc">The opening message: "Welcome to Travelrator. I don't plan itineraries. I curate moments." Caption: "This is how it starts."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 3 — The QG Question</div>
+        <div class="step-desc">The four social options: Going solo / Heading out with the bros / Ganging up with the girlfriends / Going out with someone special. Caption: "Two questions in. Already personal."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 4 — The Map</div>
+        <div class="step-desc">The map output with three pins and the walking route. Caption: "The map arrives instantly. Before the words."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 5 — The Recommendation</div>
+        <div class="step-desc">One venue block: name, what to order, plant-based option, Monday Bragging Right. Caption: "Not a list. A story."</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-number" style="background:rgba(200,164,90,0.15); color:var(--gold); border: 1px solid rgba(200,164,90,0.3);">📱</div>
+      <div class="step-content">
+        <div class="step-title">Screenshot 6 — The Polaroid Cards (optional)</div>
+        <div class="step-desc">If testing as Female Brian — the Polaroid card output. Caption: "The voice changes. The cards appear. Donna takes over."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-logo">Travelrator</div>
+  <div class="footer-tag">Built by Sourish · v1.5 · May 2026</div>
+  <div>
+    <a class="github-link" href="https://github.com/[yourhandle]/travelrator">
+      ⭐ github.com/[yourhandle]/travelrator
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

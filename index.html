@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="theme-color" content="#F8F7F4">
+<title>Travelrator — Memories Matter, Miles Don't</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --card: #FFFFFF;
+    --ink: #141414;
+    --ink-light: #6B6B6B;
+    --ink-faint: #CCCCCC;
+    --coral: #FF5733;
+    --mint: #00C49A;
+    --rose: #FF4E8C;
+    --gold: #C8A45A;
+    --border: #E8E8E4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    min-height: 100vh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: 60px; }
+
+  .bold { font-family: 'Black Han Sans', sans-serif; letter-spacing: 0.02em; }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .italic { font-style: italic; }
+
+  /* HEADER */
+  .header {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo { font-family: 'Black Han Sans', sans-serif; font-size: 22px; color: var(--ink); letter-spacing: 0.04em; }
+
+  /* TAG */
+  .tag {
+    background: rgba(255,87,51,0.1); border: 1px solid rgba(255,87,51,0.3);
+    border-radius: 4px; padding: 3px 10px; font-size: 11px;
+    color: var(--coral); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .tag.rose { background: rgba(255,78,140,0.1); border-color: rgba(255,78,140,0.3); color: var(--rose); }
+  .tag.mint { background: rgba(0,196,154,0.1); border-color: rgba(0,196,154,0.3); color: var(--mint); }
+
+  /* MAIN */
+  .main { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+
+  /* SCREEN MANAGEMENT */
+  .screen { display: none; animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .screen.active { display: block; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* WELCOME */
+  .welcome-hero { padding-top: 48px; padding-bottom: 40px; text-align: center; }
+  .welcome-title-1 { font-family: 'Black Han Sans', sans-serif; font-size: 48px; color: var(--coral); line-height: 0.95; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .welcome-title-2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 34px; color: var(--ink); margin-bottom: 24px; line-height: 1.1; }
+  .divider { width: 40px; height: 3px; background: var(--coral); margin: 0 auto 32px; }
+  .welcome-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink-light); line-height: 1.8; }
+  .welcome-tagline strong { display: block; color: var(--coral); font-style: normal; font-family: 'Black Han Sans', sans-serif; font-size: 13px; letter-spacing: 0.08em; margin-top: 10px; }
+
+  .info-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 2px; padding: 20px; margin-bottom: 28px;
+  }
+  .info-row { display: flex; gap: 12px; margin-bottom: 14px; font-size: 14px; line-height: 1.5; }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-arrow { font-weight: 700; margin-top: 1px; font-size: 16px; }
+
+  /* BUTTONS */
+  .btn {
+    width: 100%; padding: 14px 16px; background: var(--card); color: var(--ink);
+    border: 1.5px solid var(--border); border-radius: 2px; font-size: 14px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: left;
+    transition: all 0.15s; box-shadow: none; -webkit-appearance: none;
+  }
+  .btn:hover, .btn:active { background: var(--bg); border-color: var(--coral); box-shadow: 2px 2px 0 var(--coral); }
+  .btn-primary {
+    width: 100%; padding: 16px; background: var(--coral); color: #fff;
+    border: none; border-radius: 2px; font-size: 15px; font-weight: 700;
+    font-family: 'Black Han Sans', sans-serif; cursor: pointer;
+    letter-spacing: 0.05em; box-shadow: 3px 3px 0 var(--ink);
+    transition: all 0.15s; text-align: center; -webkit-appearance: none;
+  }
+  .btn-primary:hover, .btn-primary:active { background: #E04A28; box-shadow: 1px 1px 0 var(--ink); transform: translate(2px, 2px); }
+  .btn-ghost {
+    width: 100%; padding: 13px; background: transparent; color: var(--ink-light);
+    border: 1px solid var(--border); border-radius: 2px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: center;
+    -webkit-appearance: none;
+  }
+  .btn-row { display: flex; flex-direction: column; gap: 10px; }
+  .btn-icon { font-size: 18px; margin-right: 10px; vertical-align: middle; }
+
+  /* CITY */
+  .city-label { font-family: 'Black Han Sans', sans-serif; font-size: 11px; color: var(--coral); letter-spacing: 0.2em; margin-bottom: 16px; padding-top: 32px; }
+  .city-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--ink); margin-bottom: 28px; line-height: 1.4; }
+  .city-divider { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; }
+  .city-divider-label { font-size: 12px; color: var(--ink-light); margin-bottom: 10px; }
+  .input-row { display: flex; gap: 8px; }
+  input[type="text"] {
+    flex: 1; padding: 13px 14px; border: 1.5px solid var(--border);
+    border-radius: 2px; font-size: 14px; background: var(--card); color: var(--ink);
+    outline: none; font-family: 'DM Sans', sans-serif; -webkit-appearance: none;
+  }
+  input[type="text"]:focus { border-color: var(--coral); }
+  .input-btn {
+    padding: 13px 18px; background: var(--coral); color: #fff; border: none;
+    border-radius: 2px; font-family: 'Black Han Sans', sans-serif; font-weight: 700;
+    font-size: 13px; cursor: pointer; -webkit-appearance: none;
+  }
+
+  /* QUESTIONS */
+  .q-progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-top: 28px; }
+  .q-counter { font-size: 11px; color: var(--ink-light); letter-spacing: 0.1em; text-transform: uppercase; }
+  .progress-bar { height: 2px; background: var(--border); margin-bottom: 24px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--coral); width: 0%; transition: width 0.5s ease; }
+  .progress-fill.donna { background: var(--rose); }
+
+  .question-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-left: 4px solid var(--coral);
+    border-radius: 2px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .question-card.donna { border-left-color: var(--rose); }
+  .question-text {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 18px; color: var(--ink); line-height: 1.6;
+  }
+
+  /* CUE CARD */
+  .cue-card {
+    background: var(--card); border: 2px solid var(--coral);
+    border-radius: 2px; padding: 32px 24px; text-align: center;
+    box-shadow: 4px 4px 0 var(--coral); margin-bottom: 24px;
+    animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .cue-card .emoji { font-size: 52px; margin-bottom: 12px; }
+  .cue-card .label { font-family: 'Black Han Sans', sans-serif; font-size: 28px; color: var(--coral); letter-spacing: 0.02em; margin-bottom: 6px; }
+  .cue-card .hint { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: var(--ink-light); }
+
+  /* STACK */
+  .stack {
+    position: relative; height: 56px; margin-bottom: 20px;
+  }
+  .stack-item {
+    position: absolute; height: 48px;
+    background: var(--card); border: 2px solid var(--coral);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; transition: all 0.3s;
+  }
+
+  /* COMPLETE SCREEN */
+  .complete-hero { padding-top: 40px; text-align: center; }
+  .complete-icon { font-size: 64px; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+  .complete-title { font-family: 'Black Han Sans', sans-serif; font-size: 32px; color: var(--coral); line-height: 1; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .complete-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--ink); line-height: 1.5; margin-bottom: 32px; }
+
+  .summary-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-left: 4px solid var(--coral); border-radius: 2px;
+    padding: 18px 20px; margin-bottom: 24px;
+  }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; border-bottom: 1px dashed var(--border); }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label { color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; }
+  .summary-value { color: var(--ink); font-weight: 500; }
+
+  .instructions {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 2px; padding: 18px 20px; margin-bottom: 24px;
+  }
+  .instructions-title { font-family: 'Black Han Sans', sans-serif; font-size: 12px; color: var(--mint); letter-spacing: 0.15em; margin-bottom: 14px; }
+  .instructions-step { display: flex; gap: 12px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
+  .instructions-step:last-child { margin-bottom: 0; }
+  .step-num { color: var(--mint); font-weight: 700; flex-shrink: 0; width: 16px; }
+
+  /* FOOTER */
+  .footer { text-align: center; margin-top: 32px; font-size: 10px; color: var(--ink-faint); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+
+  /* HANDOFF — Layer 1: The note */
+  .handoff-note {
+    background: #FBF8F1; border: 1px solid var(--border);
+    border-radius: 2px; padding: 36px 28px 28px;
+    margin: 32px 0 24px; position: relative;
+    box-shadow: 4px 4px 0 var(--coral);
+  }
+  .handoff-note::before {
+    content: ''; position: absolute; top: -2px; left: 24px; right: 24px;
+    height: 6px; background: var(--coral); border-radius: 0 0 4px 4px; opacity: 0.4;
+  }
+  .note-greeting {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 18px; color: var(--ink); margin-bottom: 16px;
+  }
+  .note-body {
+    font-family: 'Cormorant Garamond', serif; font-size: 19px;
+    color: var(--ink); line-height: 1.5; font-style: italic;
+  }
+  .note-body span#voice-name {
+    color: var(--coral); font-family: 'Black Han Sans', sans-serif;
+    font-style: normal; font-size: 14px; letter-spacing: 0.06em;
+    padding: 0 4px;
+  }
+  .note-sign {
+    margin-top: 24px; font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 17px; color: var(--coral);
+    text-align: right;
+  }
+
+  /* HANDOFF — Layer 2: The programme */
+  .programme {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 2px; padding: 20px 22px; margin-bottom: 24px;
+    display: flex; align-items: stretch; gap: 16px;
+  }
+  .programme-act { flex: 1; }
+  .programme-label {
+    font-family: 'Black Han Sans', sans-serif; font-size: 11px;
+    letter-spacing: 0.18em; margin-bottom: 12px;
+  }
+  .programme-label.completed { color: var(--mint); }
+  .programme-label.upcoming { color: var(--coral); }
+  .programme-line {
+    font-size: 12px; color: var(--ink-light); padding: 3px 0;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .programme-line.italic-line { font-style: italic; color: var(--coral); font-weight: 600; }
+  .programme-divider {
+    width: 1px; background: var(--border);
+  }
+
+  /* HANDOFF — Layer 3: The button + hint */
+  .handoff-btn {
+    margin-bottom: 12px;
+  }
+  .handoff-hint {
+    text-align: center; font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 13px; color: var(--ink-light);
+    line-height: 1.5; margin-bottom: 8px;
+  }
+  .handoff-confirm {
+    text-align: center; padding: 14px; margin-top: 12px;
+    background: rgba(0,196,154,0.08); border: 1px solid var(--mint);
+    border-radius: 2px; font-size: 14px; color: var(--mint);
+  }
+
+  /* BRIEF REVEAL */
+  .brief-reveal {
+    margin-top: 24px; background: var(--card);
+    border: 1.5px solid var(--border); border-radius: 2px;
+    padding: 20px; animation: slideUp 0.4s ease;
+  }
+  .brief-label {
+    font-family: 'Black Han Sans', sans-serif; font-size: 11px;
+    color: var(--coral); letter-spacing: 0.18em; margin-bottom: 14px;
+  }
+  #brief-text {
+    width: 100%; min-height: 180px; padding: 14px;
+    border: 1px solid var(--border); border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    line-height: 1.6; color: var(--ink); background: var(--bg);
+    resize: vertical; outline: none;
+  }
+  .brief-summary {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .brief-summary .summary-row {
+    display: flex; justify-content: space-between;
+    padding: 6px 0; font-size: 12px;
+  }
+  .brief-summary .summary-label {
+    color: var(--ink-light); text-transform: uppercase;
+    letter-spacing: 0.08em; font-size: 10px;
+  }
+  .brief-summary .summary-value { color: var(--ink); font-weight: 500; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Travelrator</div>
+  <div id="city-tag" class="hidden"><span class="tag" id="city-tag-content"></span></div>
+</div>
+
+<div class="main">
+
+  <!-- WELCOME -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-hero">
+      <div class="welcome-title-1">TRAVEL</div>
+      <div class="welcome-title-2">curated for you</div>
+      <div class="divider"></div>
+      <div class="welcome-tagline">
+        I don't plan itineraries.<br>I curate moments.
+        <strong>MEMORIES MATTER. MILES DON'T.</strong>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-row"><span class="info-arrow" style="color: var(--coral);">→</span><span>Give me a city and a few hours.</span></div>
+      <div class="info-row"><span class="info-arrow" style="color: var(--mint);">→</span><span>Five questions. Two minutes.</span></div>
+      <div class="info-row"><span class="info-arrow" style="color: var(--ink);">→</span><span>Something worth talking about on Monday.</span></div>
+    </div>
+
+    <button class="btn-primary" onclick="goTo('city')">BEGIN MY EVENING →</button>
+    <div class="footer" style="margin-top: 24px;">SINGAPORE · HONG KONG · LONDON · ANYWHERE</div>
+  </div>
+
+  <!-- CITY SELECT -->
+  <div id="screen-city" class="screen">
+    <div class="city-label">WHERE ARE YOU HEADED?</div>
+    <div class="city-title">Pick your city and let's build your evening.</div>
+    <div class="btn-row">
+      <button class="btn" onclick="selectCity('Singapore', '🇸🇬')"><span class="btn-icon">🇸🇬</span>Singapore</button>
+      <button class="btn" onclick="selectCity('Hong Kong', '🇭🇰')"><span class="btn-icon">🇭🇰</span>Hong Kong</button>
+      <button class="btn" onclick="selectCity('London', '🇬🇧')"><span class="btn-icon">🇬🇧</span>London</button>
+    </div>
+    <div class="city-divider">
+      <div class="city-divider-label">Somewhere else?</div>
+      <div class="input-row">
+        <input type="text" id="city-input" placeholder="Type a city…" onkeydown="if(event.key==='Enter')selectCustomCity()">
+        <button class="input-btn" onclick="selectCustomCity()">GO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="screen-questions" class="screen">
+    <div class="q-progress-row">
+      <div class="q-counter" id="q-counter">Q 1 / 7</div>
+      <div id="donna-tag" class="hidden"><span class="tag rose">Donna Mode</span></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="stack hidden" id="stack-container"></div>
+
+    <div id="cue-card-container"></div>
+
+    <div id="question-container">
+      <div class="question-card" id="question-card">
+        <div class="question-text" id="question-text"></div>
+      </div>
+      <div class="btn-row" id="options-container"></div>
+    </div>
+  </div>
+
+  <!-- COMPLETE — The Handoff -->
+  <div id="screen-complete" class="screen">
+
+    <!-- Layer 1: The handwritten note -->
+    <div class="handoff-note">
+      <div class="note-greeting" id="note-greeting">Dear traveller,</div>
+      <div class="note-body">
+        I've read you.<br>I've made a plan.
+      </div>
+      <div class="note-body" style="margin-top: 14px;">
+        Now — let me hand you over to your <span id="voice-name">Travelrator concierge</span> in Claude.<br>
+        <span class="serif italic" style="color: var(--ink-light);">They have everything they need.</span>
+      </div>
+      <div class="note-sign" id="note-sign">— The PA</div>
+    </div>
+
+    <!-- Layer 2: The theatre programme -->
+    <div class="programme">
+      <div class="programme-act">
+        <div class="programme-label completed">ACT ONE  ✓</div>
+        <div class="programme-content">
+          <div class="programme-line">Discovery</div>
+          <div class="programme-line">Persona reading</div>
+          <div class="programme-line">Brief composed</div>
+        </div>
+      </div>
+      <div class="programme-divider"></div>
+      <div class="programme-act">
+        <div class="programme-label upcoming">ACT TWO</div>
+        <div class="programme-content">
+          <div class="programme-line">Curation</div>
+          <div class="programme-line">Map & venues</div>
+          <div class="programme-line italic-line">Monday Bragging Right</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 3: One elegant button -->
+    <button class="btn-primary handoff-btn" onclick="openInClaude()">
+      🎟️ OPEN MY EVENING IN CLAUDE
+    </button>
+    <div class="handoff-hint">Your brief is in the message.<br>Just tap send when Claude opens.</div>
+
+    <!-- Inline confirmations -->
+    <div id="copy-confirm" class="hidden handoff-confirm">
+      <span class="serif italic">Brief copied & Claude opening…</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
+      <button class="btn-ghost" onclick="showBrief()">View my brief</button>
+      <button class="btn-ghost" onclick="resetAll()">← Plan another evening</button>
+    </div>
+
+    <!-- The brief (hidden by default) -->
+    <div id="manual-brief" class="hidden brief-reveal">
+      <div class="brief-label">YOUR EVENING BRIEF</div>
+      <textarea id="brief-text" readonly></textarea>
+      <div class="brief-summary" id="summary-card"></div>
+    </div>
+
+    <div class="footer">Built by Sourish · Travelrator v1.6</div>
+  </div>
+
+</div>
+
+<script>
+// ── DATA ───────────────────────────────────────────────────────────────────
+const QUESTIONS = [
+  {
+    id: "q0",
+    PA: "Quick one — where are you right now?",
+    Donna: "Before I start planning — where are you?",
+    options: [
+      { label: "✈️  At the airport", value: "airport", text: "at the airport" },
+      { label: "🏨  Hotel lobby, just landed", value: "hotel", text: "at the hotel lobby, just landed" },
+      { label: "🌆  Already out in the city", value: "city", text: "already out in the city" },
+      { label: "💼  In a meeting, heading out after", value: "meeting", text: "still in a meeting, heading out after", business: true },
+      { label: "🏠  Planning from home", value: "home", text: "planning from home" },
+    ],
+    card: (v) => ({
+      emoji: v === "airport" ? "✈️" : v === "hotel" ? "🏨" : v === "city" ? "🌆" : v === "meeting" ? "💼" : "🗺️",
+      label: v === "airport" ? "En Route" : v === "hotel" ? "Just Landed" : v === "city" ? "Already There" : v === "meeting" ? "After Hours" : "Planning Mode",
+      color: "var(--coral)",
+    }),
+  },
+  {
+    id: "qg",
+    PA: "How are you heading out tonight?",
+    Donna: "Okay — how are we doing this?",
+    options: [
+      { label: "🙋  Going solo", value: "solo", text: "going solo" },
+      { label: "🍺  Heading out with the bros", value: "bros", text: "heading out with the bros" },
+      { label: "💃  Ganging up with the girlfriends", value: "girls", text: "with my girlfriends", donna: true },
+      { label: "💑  Going out with someone special", value: "couple", text: "with someone special", donna: true },
+    ],
+    card: (v) => ({
+      emoji: v === "solo" ? "🙋" : v === "bros" ? "🍺" : v === "girls" ? "💃" : "💑",
+      label: v === "solo" ? "Solo" : v === "bros" ? "With the Bros" : v === "girls" ? "Girls Night" : "Someone Special",
+      color: (v === "girls" || v === "couple") ? "var(--rose)" : "var(--mint)",
+    }),
+  },
+  {
+    id: "qbiz", businessOnly: true,
+    PA: "After a full day — feel the city or escape into it?",
+    Donna: "Long day. Feel the city or completely escape it?",
+    options: [
+      { label: "⚡  Feel the city — energy, people", value: "feel", text: "I want to feel the city — energy and people" },
+      { label: "🌿  Escape — quiet, refined, mine", value: "escape", text: "I want to escape into it — quiet and refined" },
+    ],
+    card: (v) => ({ emoji: v === "feel" ? "⚡" : "🌿", label: v === "feel" ? "Feel It" : "Escape It", color: v === "feel" ? "var(--coral)" : "var(--mint)" }),
+  },
+  {
+    id: "q1", leisureOnly: true,
+    PA: "Something you'll remember — or shall I surprise you?",
+    Donna: "Something specific, or shall I take the wheel?",
+    options: [
+      { label: "📌  Something I'll remember", value: "remember", text: "something I'll remember — signal over noise" },
+      { label: "🎲  Surprise me completely", value: "surprise", text: "surprise me completely" },
+    ],
+    card: (v) => ({ emoji: v === "remember" ? "📌" : "🎲", label: v === "remember" ? "You Know" : "Surprise", color: "var(--gold)" }),
+  },
+  {
+    id: "q2", leisureOnly: true,
+    PA: "Quiet and intimate — or buzzing with energy?",
+    Donna: "Quiet coffee and beautiful light, or somewhere the energy finds you?",
+    options: [
+      { label: "☕  Quiet — tucked away", value: "quiet", text: "quiet and tucked away" },
+      { label: "⚡  Buzzing — city all around", value: "buzzing", text: "buzzing with city energy" },
+    ],
+    card: (v) => ({ emoji: v === "quiet" ? "☕" : "⚡", label: v === "quiet" ? "Quiet" : "Electric", color: v === "quiet" ? "var(--mint)" : "var(--coral)" }),
+  },
+  {
+    id: "q3", leisureOnly: true,
+    PA: "Slow sunset walk — or brisk city pace?",
+    Donna: "Slow burn or forward momentum?",
+    options: [
+      { label: "🌅  Slow — sunset, quiet drink", value: "slow", text: "slow burn — sunset walk and a quiet drink" },
+      { label: "🚶  Brisk — city pulling me forward", value: "brisk", text: "brisk — city pulling me forward" },
+    ],
+    card: (v) => ({ emoji: v === "slow" ? "🌅" : "🚶", label: v === "slow" ? "Slow Burn" : "Forward", color: "var(--gold)" }),
+  },
+  {
+    id: "q4", leisureOnly: true,
+    PA: "Walking in somewhere new — what pulls you first?",
+    Donna: "New space. What do you notice first?",
+    options: [
+      { label: "👁️  The look — design, light", value: "look", text: "the visual — design and light" },
+      { label: "👥  The people — energy in the room", value: "people", text: "the people and the energy" },
+      { label: "👃  The smell — food, coffee", value: "smell", text: "the smell — food, coffee, something being made" },
+    ],
+    card: (v) => ({ emoji: v === "look" ? "👁️" : v === "people" ? "👥" : "👃", label: v === "look" ? "Visual" : v === "people" ? "People" : "Sensory", color: "var(--rose)" }),
+  },
+  {
+    id: "q5", leisureOnly: true,
+    PA: "Monday morning — what's the story you want to tell?",
+    Donna: "Last one. Monday morning. Someone asks. What do you say?",
+    options: [
+      { label: "✨  The most beautiful space", value: "beautiful", text: "the most beautiful space — design-led" },
+      { label: "💬  The most interesting person", value: "people", text: "an unexpected interesting person" },
+      { label: "🍽️  The best thing I've tasted", value: "taste", text: "the best thing I've ever tasted" },
+    ],
+    card: (v) => ({ emoji: v === "beautiful" ? "✨" : v === "people" ? "💬" : "🍽️", label: v === "beautiful" ? "Beautiful" : v === "people" ? "Connection" : "Taste", color: "var(--coral)" }),
+  },
+];
+
+// ── STATE ───────────────────────────────────────────────────────────────────
+let state = {
+  phase: "welcome",
+  city: null,
+  step: 0,
+  answers: {},
+  donna: false,
+  business: false,
+  stack: [],
+};
+
+// ── NAV ─────────────────────────────────────────────────────────────────────
+function goTo(screen) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + screen).classList.add("active");
+  state.phase = screen;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function selectCity(label, flag) {
+  state.city = { label, flag };
+  updateCityTag();
+  goTo("questions");
+  renderQuestion();
+}
+
+function selectCustomCity() {
+  const input = document.getElementById("city-input").value.trim();
+  if (!input) return;
+  state.city = { label: input, flag: "🌍" };
+  updateCityTag();
+  goTo("questions");
+  renderQuestion();
+}
+
+function updateCityTag() {
+  const tag = document.getElementById("city-tag");
+  const content = document.getElementById("city-tag-content");
+  if (state.city) {
+    content.textContent = `${state.city.flag} ${state.city.label}`;
+    tag.classList.remove("hidden");
+  } else {
+    tag.classList.add("hidden");
+  }
+}
+
+// ── QUESTIONS ───────────────────────────────────────────────────────────────
+function getActiveQuestions() {
+  return QUESTIONS.filter(q => {
+    if (state.business && q.leisureOnly) return false;
+    if (!state.business && q.businessOnly) return false;
+    return true;
+  });
+}
+
+function renderQuestion() {
+  const qs = getActiveQuestions();
+  const q = qs[state.step];
+  if (!q) return showComplete();
+
+  document.getElementById("q-counter").textContent = `Q ${state.step + 1} / ${qs.length}`;
+  document.getElementById("progress-fill").style.width = `${(state.step / qs.length) * 100}%`;
+  document.getElementById("progress-fill").classList.toggle("donna", state.donna);
+
+  // Donna tag
+  document.getElementById("donna-tag").classList.toggle("hidden", !state.donna);
+
+  // Question card
+  const qCard = document.getElementById("question-card");
+  qCard.classList.toggle("donna", state.donna);
+  document.getElementById("question-text").textContent =
+    state.donna && q.Donna ? q.Donna : q.PA;
+
+  // Options
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.innerHTML = opt.label;
+    btn.onclick = () => handleAnswer(q, opt);
+    container.appendChild(btn);
+  });
+
+  // Stack
+  renderStack();
+
+  // Show question container
+  document.getElementById("question-container").classList.remove("hidden");
+  document.getElementById("cue-card-container").innerHTML = "";
+}
+
+function handleAnswer(q, opt) {
+  if (q.id === "qg" && opt.donna) state.donna = true;
+  if (q.id === "q0" && opt.business) state.business = true;
+  state.answers[q.id] = { value: opt.value, text: opt.text };
+
+  const card = q.card(opt.value);
+  state.stack.push(card);
+  showCueCard(card);
+}
+
+function showCueCard(card) {
+  document.getElementById("question-container").classList.add("hidden");
+  const container = document.getElementById("cue-card-container");
+  container.innerHTML = `
+    <div class="cue-card" style="border-color: ${card.color}; box-shadow: 4px 4px 0 ${card.color};" onclick="advanceCueCard()">
+      <div class="emoji">${card.emoji}</div>
+      <div class="label" style="color: ${card.color};">${card.label}</div>
+      <div class="hint">tap to continue</div>
+    </div>
+  `;
+  // Auto-advance after 2 seconds
+  state.cueTimer = setTimeout(advanceCueCard, 2200);
+}
+
+function advanceCueCard() {
+  if (state.cueTimer) { clearTimeout(state.cueTimer); state.cueTimer = null; }
+  const qs = getActiveQuestions();
+  if (state.step + 1 >= qs.length) {
+    showComplete();
+  } else {
+    state.step++;
+    renderQuestion();
+  }
+}
+
+function renderStack() {
+  const container = document.getElementById("stack-container");
+  if (state.stack.length === 0) {
+    container.classList.add("hidden");
+    return;
+  }
+  container.classList.remove("hidden");
+  container.innerHTML = "";
+  const cards = state.stack.slice(-3);
+  cards.forEach((c, i) => {
+    const el = document.createElement("div");
+    el.className = "stack-item";
+    const offset = (cards.length - 1 - i) * 6;
+    el.style.left = offset + "px";
+    el.style.right = offset + "px";
+    el.style.opacity = 0.2 + (i / cards.length) * 0.6;
+    el.style.transform = `rotate(${(i - cards.length + 1) * 1.5}deg)`;
+    el.style.borderColor = c.color;
+    el.style.boxShadow = `2px 2px 0 ${c.color}40`;
+    el.textContent = c.emoji;
+    container.appendChild(el);
+  });
+}
+
+// ── COMPLETE ────────────────────────────────────────────────────────────────
+function showComplete() {
+  goTo("complete");
+  generateBrief();
+  renderSummary();
+  // Personalize the note
+  document.getElementById("voice-name").textContent =
+    state.donna ? "Donna" : "Travelrator concierge";
+  document.getElementById("note-sign").textContent =
+    state.donna ? "— Donna" : "— The PA";
+}
+
+function renderSummary() {
+  const summary = document.getElementById("summary-card");
+  if (!summary) return;
+  const a = state.answers;
+  const rows = [
+    ["City", `${state.city.flag} ${state.city.label}`],
+    ["Where you are", a.q0?.text || ""],
+    ["Heading out", a.qg?.text || ""],
+  ];
+  if (state.business) {
+    if (a.qbiz) rows.push(["Vibe", a.qbiz.text]);
+  } else {
+    if (a.q1) rows.push(["Intent", a.q1.text]);
+    if (a.q2) rows.push(["Comfort", a.q2.text]);
+    if (a.q3) rows.push(["Pace", a.q3.text]);
+    if (a.q4) rows.push(["Pulls me in", a.q4.text]);
+    if (a.q5) rows.push(["Monday story", a.q5.text]);
+  }
+  rows.push(["Voice", state.donna ? "Donna" : "PA"]);
+  summary.innerHTML = rows.map(([l, v]) =>
+    `<div class="summary-row"><div class="summary-label">${l}</div><div class="summary-value">${v}</div></div>`
+  ).join("");
+}
+
+function generateBrief() {
+  const a = state.answers;
+  let brief = `Hi Travelrator — I'm planning an evening in ${state.city.label}.\n\n`;
+  brief += `I'm ${a.q0?.text || "out and about"}.\n`;
+  brief += `I'm ${a.qg?.text || "on my own"}.\n`;
+
+  if (state.business) {
+    brief += `After a long day — ${a.qbiz?.text || "feel the city"}.\n`;
+  } else {
+    if (a.q1) brief += `I want ${a.q1.text}.\n`;
+    if (a.q2) brief += `I'm in the mood for somewhere ${a.q2.text}.\n`;
+    if (a.q3) brief += `The pace I want is ${a.q3.text}.\n`;
+    if (a.q4) brief += `What pulls me into a new space is ${a.q4.text}.\n`;
+    if (a.q5) brief += `On Monday I want to talk about ${a.q5.text}.\n`;
+  }
+
+  brief += `\nUse ${state.donna ? "Donna" : "PA"} voice. Please activate Travelrator skill and give me my personalised evening recommendation with Monday Bragging Right hooks.`;
+
+  document.getElementById("brief-text").value = brief;
+  return brief;
+}
+
+function openInClaude() {
+  const brief = generateBrief();
+  // Copy to clipboard as a fallback
+  try {
+    navigator.clipboard?.writeText(brief);
+  } catch (e) {
+    // Fallback for older browsers
+    const ta = document.createElement("textarea");
+    ta.value = brief;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e2) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById("copy-confirm").classList.remove("hidden");
+  // Open Claude.ai with the brief pre-loaded as a URL parameter
+  setTimeout(() => {
+    const url = "https://claude.ai/new?q=" + encodeURIComponent(brief);
+    window.open(url, "_blank");
+  }, 500);
+}
+
+function showBrief() {
+  document.getElementById("manual-brief").classList.toggle("hidden");
+}
+
+function resetAll() {
+  state = { phase: "welcome", city: null, step: 0, answers: {}, donna: false, business: false, stack: [] };
+  document.getElementById("city-tag").classList.add("hidden");
+  document.getElementById("manual-brief").classList.add("hidden");
+  document.getElementById("copy-confirm").classList.add("hidden");
+  goTo("welcome");
+}
+
+// Init
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("screen-welcome").classList.add("active");
+});
+</script>
+
+</body>
+</html>
